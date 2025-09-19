@@ -1,0 +1,182 @@
+/* Estilos específicos para exportação PDF e impressão */
+
+/* Otimizações para modo de exportação PDF */
+.pdf-export-mode {
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pdf-export-mode * {
+  -webkit-print-color-adjust: exact !important;
+  color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* Estilos para impressão */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-visible {
+    display: block !important;
+  }
+
+  /* Quebras de página */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  .page-break-after {
+    page-break-after: always;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+  }
+
+  /* Otimizações para elementos do currículo */
+  .resume-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+  }
+
+  .resume-section {
+    page-break-inside: avoid;
+    margin-bottom: 20px;
+  }
+
+  .resume-header {
+    page-break-after: avoid;
+  }
+
+  .resume-experience-item,
+  .resume-education-item {
+    page-break-inside: avoid;
+    margin-bottom: 15px;
+  }
+
+  /* Cores e gradientes para impressão */
+  .gradient-text {
+    background: none !important;
+    color: #1f2937 !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+  }
+
+  .gradient-bg {
+    background: #f8fafc !important;
+  }
+
+  /* Links e elementos interativos */
+  a {
+    color: #1f2937 !important;
+    text-decoration: underline !important;
+  }
+
+  button {
+    display: none !important;
+  }
+
+  /* Ajustes de fonte para impressão */
+  body,
+  * {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #1f2937 !important;
+  }
+
+  /* Espaçamento otimizado */
+  .space-y-6 > * + * {
+    margin-top: 1.5rem !important;
+  }
+
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  .space-y-2 > * + * {
+    margin-top: 0.5rem !important;
+  }
+}
+
+/* Estilos específicos para diferentes templates */
+.template-classic .pdf-export-mode {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.template-modern .pdf-export-mode {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.template-creative .pdf-export-mode {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Otimizações para elementos específicos */
+.skill-tag {
+  display: inline-block;
+  margin: 2px;
+  padding: 4px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  font-size: 12px;
+  background: #f9fafb;
+}
+
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+/* Responsividade para diferentes tamanhos de papel */
+@page {
+  size: A4;
+  margin: 0.5in;
+}
+
+/* Ajustes para telas pequenas */
+@media screen and (max-width: 768px) {
+  .pdf-export-mode {
+    transform: scale(0.8);
+    transform-origin: top left;
+  }
+}
